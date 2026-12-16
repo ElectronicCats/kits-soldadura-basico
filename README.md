@@ -1,48 +1,199 @@
-# Kits básicos de soldadura de Electronic Cats
 
-Elige un gato, arma el circuito y mira cómo se turnan dos LED azules para encenderse. Con estos cuatro kits puedes practicar tus primeras soldaduras y descubrir cómo hacer parpadear luces sin programar.
+# Plantilla para proyectos de ingeniería
 
-## Elige tu diseño
+Esta plantilla es la base para cualquier proyecto desarrollado en Electronic Cats.
 
-Abre la vista frontal y la trasera de tu placa para ubicar las piezas antes de soldar. Si estás en un taller, cada participante puede elegir un personaje y seguir la misma práctica.
+Automáticamente, se generarán todos los archivos necesarios para la compra de material, fabricación y ensamble.
 
-| Diseño | Vistas de la placa | Archivos de KiCad |
-| --- | --- | --- |
-| **Alebrije** | [Frente](hardware/Kit_Alebrije/Kit_Alebrije-Frontal.svg) · [Reverso](hardware/Kit_Alebrije/Kit_Alebrije-Trasera.svg) | [Proyecto](hardware/Kit_Alebrije/Kit_Alebrije.kicad_pro) · [Esquema](hardware/Kit_Alebrije/Kit_Alebrije.kicad_sch) · [PCB](hardware/Kit_Alebrije/Kit_Alebrije.kicad_pcb) |
-| **Esotérico** | [Frente](hardware/Kit_Esoterico/Kit_Esoterico-Frontal.svg) · [Reverso](hardware/Kit_Esoterico/Kit_Esoterico-Trasera.svg) | [Proyecto](hardware/Kit_Esoterico/Kit_Esoterico.kicad_pro) · [Esquema](hardware/Kit_Esoterico/Kit_Esoterico.kicad_sch) · [PCB](hardware/Kit_Esoterico/Kit_Esoterico.kicad_pcb) |
-| **Mariachi** | [Frente](hardware/Kit_Mariachi/Kit_Mariachi-Frontal.svg) · [Reverso](hardware/Kit_Mariachi/Kit_Mariachi-Trasera.svg) | [Proyecto](hardware/Kit_Mariachi/Kit_Mariachi.kicad_pro) · [Esquema](hardware/Kit_Mariachi/Kit_Mariachi.kicad_sch) · [PCB](hardware/Kit_Mariachi/Kit_Mariachi.kicad_pcb) |
-| **Robot** | [Frente](hardware/Kit_Robot/Kit_Robot-frontal.svg) · [Reverso](hardware/Kit_Robot/Kit_Robot-trasera.svg) | [Proyecto](hardware/Kit_Robot/Kit_Robot.kicad_pro) · [Esquema](hardware/Kit_Robot/Kit_Robot.kicad_sch) · [PCB](hardware/Kit_Robot/Kit_Robot.kicad_pcb) |
+Así como documentos complementarios para un proyecto completo.
 
-## Antes de soldar
+  
 
-Prepara un cautín, soldadura para electrónica y pinzas de corte. Compara tus piezas con la tabla, que describe el circuito de cada placa. **Si elegiste Robot, revisa las referencias de los transistores** antes de empezar.
+> Este README.md puede ser utilizado como plantilla para documentación, de esta manera se puede incluir generalidades, recomendaciones y todo lo necesario para entender el proyecto.
 
-| Referencias | Componentes |
-| --- | --- |
-| R1 y R4 | 2 resistencias de 330 Ω |
-| R2 y R3 | 2 resistencias de 100 kΩ |
-| D1 y D2 | 2 LED azules de 3 mm |
-| C3 y C4 | 2 capacitores polarizados de 10 µF |
-| Q1 y Q2 | 2 transistores BC547 en Alebrije, Esotérico y Mariachi |
-| Q3 y Q4 | 2 transistores BC548 en Robot |
-| SW2 | 1 interruptor de montaje superficial |
-| BT1 | 1 portapila |
+  
 
-## Arma y prueba tu kit
+## ¿Cómo utilizar esta plantilla?
 
-1. Deja la pila fuera durante el armado. Si el interruptor ya viene montado, empieza por las resistencias. Si está suelto, suéldalo primero para tener espacio alrededor de sus terminales.
-2. Coloca las resistencias de acuerdo con la tabla. Pueden ir en cualquier sentido.
-3. Alinea la cara plana de cada transistor con el dibujo de la placa. Antes de soldar los LED y capacitores, comprueba la polaridad. La pata larga de un LED nuevo es el positivo y la franja del capacitor electrolítico marca el negativo.
-4. Monta el portapila si hace falta. Revisa que la soldadura no una terminales vecinas. Coloca la pila respetando la polaridad y enciende el interruptor.
+Para comenzar un nuevo proyecto, presiona el botón de "Use this template".
 
-**Los dos LED deben parpadear de forma alternada.** Si ninguno enciende, revisa el contacto y la orientación de la pila. Si uno se queda fijo, retira la pila y revisa la orientación de los transistores, los LED y los capacitores.
+  
 
-## ¿Qué marca el ritmo?
+### KiCad
 
-Los dos transistores se turnan para encender los LED. Mientras uno conduce, un capacitor se carga a través de una resistencia hasta que el circuito cambia de estado. El proceso se repite del otro lado. Este circuito se llama **multivibrador astable**.
+Para esta plantilla, el hardware debe de ser diseñado y/o desarrollado en KiCad 9.
 
-Para explorar en equipo, abran el esquema de dos personajes distintos en KiCad 10. Localicen R2, R3, C3 y C4, que determinan el ritmo del parpadeo. ¿Esperan que ambos gatos parpadeen al mismo ritmo? Enciéndanlos y cuenten los destellos de D1 durante 15 segundos para comparar.
+Al término del diseño del proyecto, KiCad deberá de generar los siguientes archivos:
 
-## Comparte tu armado
+  
 
-¿Adaptaste el diseño para tu taller? Comparte tu versión en un [pull request](https://github.com/ElectronicCats/kits-soldadura-basico/compare) y agrega una foto del resultado. Si encuentras un error en el diseño o en esta guía, [abre un issue](https://github.com/ElectronicCats/kits-soldadura-basico/issues/new) con el nombre del kit, una foto de ambos lados y una descripción de lo que observaste.
+- nombre_del_proyecto.kicad_pro
+
+- nombre_de_la_pcb.kicad_pcb
+
+- nombre_del_esquematico.kicad_sch
+
+  
+
+Además de archivos temporales, los cuales Git ignora al momento de cualquier push.
+
+[Archivos ignorados](.gitignore)
+
+  
+
+Estos archivos deberán ser guardados dentro de la carpeta de [hardware](hardware/).
+
+  
+
+### Configuración de automatización
+
+Los workflows de GitHub Actions detectan automáticamente los archivos de KiCAD en el directorio `hardware/`. No es necesario modificar ningún archivo de configuración.
+
+Los workflows buscarán automáticamente:
+- El primer archivo `.kicad_pcb` encontrado en `hardware/`
+- El archivo `.kicad_sch` que coincida con el nombre del PCB
+- Si no hay coincidencia exacta, usará el primer `.kicad_sch` disponible
+
+**Nota**: Asegúrate de que los archivos de KiCAD estén guardados en la carpeta `hardware/` con sus extensiones correctas (`.kicad_pro`, `.kicad_pcb`, `.kicad_sch`).
+
+  
+
+### Activar/desactivar DRC y ERC
+
+Las opciones de DRC y ERC están siempre activas predeterminadamente. Para desactivarlas, se deberá modificar el archivo [electroniccats_sch.kibot.yaml](hardware/electroniccats_sch.kibot.yaml) cambiando las siguientes líneas:
+
+```yaml
+
+run_erc: false  # Cambiar a false para desactivar ERC
+
+run_drc: false  # Cambiar a false para desactivar DRC
+
+```
+
+**Workflows disponibles:**
+- **DRC y ERC**: Se ejecutan automáticamente en cada `push` y `pull_request` para validar el diseño
+- **Archivos de fabricación**: Se generan automáticamente cuando se crea un `release` publicado
+
+## Creación de Release
+
+Al terminar el proyecto y su revisión, se publicará el primer Release.
+
+Para crear un nuevo Release, presiona el botón de "Create a new release".
+
+Una vez creado el Release, podrás ver la creación de los archivos en la sección de Actions.
+
+Al terminar, los archivos serán generados en el mismo release.
+
+## Elementos para mejorar tu `Readme.md`
+
+Los archivos `Readme.md` se crean con el propósito de hacer visualmente agradable un repositorio para los usuarios que visiten nuestro proyecto, puedes utilizar algunos de los siguientes elementos.
+
+### Código
+Quoting code, como lo dice su nombre, se utiliza para añadir código y que se separe del texto plano. Debes de agregar el codigo dentro de ` ``` ```` ` , ademas si agregas el nombre del lenguaje inmediatamente despues de las primeras ` ``` ` las funciones se pondran de color diferenciandolas del resto del codigo. Aquí algunos ejemplos. Puedes encontrar los lenguajes aquí:
+https://github.com/github/linguist/blob/master/vendor/README.md
+```sh
+192.168.0.1
+cd Downloads
+```
+  ```diff
+- text in red
++ text in green
+! text in orange
+# text in gray
+@@ text in purple (and bold)@@
+```
+
+### Hipervínculos
+
+Usa hipervínculos o links para redirigir a los usuarios a páginas donde puedan conocer más acerca de algún tema o concepto en concreto, hay dos formas de hacer esto:
+
+- [Agregando el link en seguida](https://github.com/ElectronicCats/Template-Project-KiCAD-CI) - Con esta forma deberas de seguir el siguiente formato `[Texto](www.url.com)`. El texto que se mostrará en la página principal del Readme será el que se encuentra dentro de los corchetes y el link de la página deberá de ir de manera inmediata a los corchetes dentro de paréntesis.
+
+- [Agregando el link como referencia] - Al igual que otro tipo de formatos de referencia en este agregas el texto que se mostrará en la página principal del repositorio dentro de corchetes `[Texto]` y al final de tu archivo (de preferencia) agregas la referencia de la siguiente manera: `[Texto]:<www.url.com>`, este no se mostrara en el archivo por lo que es una buena forma de mantener un formato y un orden.  
+
+### Tablas
+
+Las tablas que todos conocemos con filas y columnas. El formato para estas tablas se basa en el uso del símbolo `|`, entonces debes de encerrar las palabras como esto: `|Columna1|` (sin la posibilidad de dos | seguidos), para agregar más columnas basta con dar un espacio y repetir el formato, sin embargo, para añadir filas debes de hacer un salto de línea y repetir el formato de columnas, dejándonos una tabla como la siguiente:
+
+|Columna1|Columna2|
+|-|-|
+|Fila 1 Columna 1|Fila 2 Columna 2|
+
+Nota: Si agregas en la segunda fila guiones (-) harás que la primera fila se convierta en el encabezado de la tabla.
+
+### Imágenes
+Puedes añadir imágenes siempre y cuando estas estén en Internet, si quieres agregar una nueva imagen tambien la puedes arrastrar y soltar en el cuadro de texto (en caso de que edites tu `Readme.md`) directo desde GitHub, esto hará que se guarde tu imagen en una carpeta oculta dentro de tu repositorio.
+El formato para agregar imagenes es: `![](www.urlimagen.com)`
+Si requieres que al hacer click en tu imagen se redirija a otra pagina usa el siguiente formado `[![](www.urldeimagen.com)](https://www.urlaredirigir.com)`
+Es importante agregar `https://` , si no te enviara a una página de GitHub que probablemente no exista.
+
+[![](https://electroniccats.com/wp-content/uploads/2018/01/fav.png)](https://www.electroniccats.com)
+
+### Referencias
+Es posible que en la wiki hayas visto numeritos como este --->[^1], pero que significan?
+
+No son más que referencias que puedes hacer para hacer saltos de información e ir directo a la referencia haciendo click en el pequeño número.
+[^1]: Soy la referencia :))))
+
+### Emojis :trollface: :shipit:
+Solo escribe el código del emoji así: `:EMOJICODE:`.
+Aqui la lista de los [EMOJICODEs](https://github.com/ikatyang/emoji-cheat-sheet/blob/master/README.md#github-custom-emoji)
+
+### Listas con checkbox
+Usa este formato:
+```
+- [x] GFM task list 1
+- [x] GFM task list 2
+- [ ] GFM task list 3
+    - [ ] GFM task list 3-1
+    - [ ] GFM task list 3-2
+    - [ ] GFM task list 3-3
+- [ ] GFM task list 4
+    - [ ] GFM task list 4-1
+    - [ ] GFM task list 4-2
+  ```
+  Y tendras algo asi: 
+- [x] GFM task list 1
+- [x] GFM task list 2
+- [ ] GFM task list 3
+    - [ ] GFM task list 3-1
+    - [ ] GFM task list 3-2
+    - [ ] GFM task list 3-3
+- [ ] GFM task list 4
+    - [ ] GFM task list 4-1
+    - [ ] GFM task list 4-2
+
+### Otros Elementos
+
+![](https://img.shields.io/github/stars/ElectronicCats/Template-Project-KiCAD-CI?style=for-the-badge)
+![](https://img.shields.io/github/forks/ElectronicCats/Template-Project-KiCAD-CI?color=green&style=for-the-badge)
+
+Este tipo de indicadores nos pueden ayudar a identificar diferente información relacionada al proyecto, solo los debes de agregar como una imagen y en el URL  pegar el link correspondiente. 
+Los ejemplos de arriba fueron generados con la pagina: Shields.io , solo debes de asegurarte que son para GitHub y que tienen el formato `MarkDown`
+
+- Badges,
+En caso de que necesites algun referente a alguna empresa o plataforma puedes usar esta pagina: https://dev.to/envoy_/150-badges-for-github-pnk
+
+[![](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/electroniccats/?originalSubdomain=mx)
+
+- Estadísticas
+Utilizando el projecto de este usuario puedes agregar estadísticas del proyecto como estas:
+
+![This repository Stats](https://github-readme-stats.vercel.app/api/pin?username=ElectronicCats&repo=Template-Project-KiCAD-CI&title_color=fff&icon_color=f9f9f9&text_color=9f9f9f&bg_color=151515)
+
+https://github.com/anuraghazra/github-readme-stats
+
+**NOTA**:Son pocas las tarjetas que puedes utilizar con el proyecto de este usuario para repositorios ya que son más dirigidos a perfiles de GitHub.
+ 
+## Maintainer
+
+<a
+href="https://github.com/sponsors/ElectronicCats">
+
+<img  src="https://electroniccats.com/wp-content/uploads/2020/07/Badge_GHS.png"  height="104" />
+
+</a>
+
+Electronic Cats invests time and resources providing this open source design, please support Electronic Cats and open-source hardware by purchasing products from Electronic Cats!
+
+[Agregando el link como referencia]: <https://github.com/ElectronicCats/Template-Project-KiCAD-CI>
